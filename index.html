@@ -1,299 +1,94 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
-  <meta charset="UTF-8" />
-  <title>时间提醒小程序</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <style>
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      margin: 0;
-      padding: 16px;
-      background: #f5f5f5;
-    }
-    .card {
-      max-width: 480px;
-      margin: 0 auto;
-      background: #ffffff;
-      border-radius: 12px;
-      padding: 20px;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
-    }
-    h1 {
-      font-size: 20px;
-      margin-top: 0;
-      text-align: center;
-    }
-    .row {
-      margin-bottom: 14px;
-    }
-    label {
-      display: block;
-      margin-bottom: 6px;
-      font-size: 14px;
-      color: #555;
-    }
-    #current-time, #target-time {
-      font-size: 18px;
-      font-weight: 600;
-      color: #333;
-    }
-    .inputs {
-      display: flex;
-      gap: 10px;
-      align-items: center;
-      flex-wrap: wrap;
-    }
-    .input-block {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-    input[type="number"] {
-      width: 80px;
-      padding: 6px 8px;
-      font-size: 16px;
-      border-radius: 8px;
-      border: 1px solid #ddd;
-      box-sizing: border-box;
-    }
-    textarea {
-      width: 100%;
-      padding: 6px 8px;
-      font-size: 14px;
-      border-radius: 8px;
-      border: 1px solid #ddd;
-      resize: vertical;
-      min-height: 60px;
-      box-sizing: border-box;
-    }
-    button {
-      width: 100%;
-      margin-top: 10px;
-      padding: 10px 0;
-      font-size: 16px;
-      border-radius: 10px;
-      border: none;
-      background: #007bff;
-      color: #fff;
-      font-weight: 600;
-    }
-    button:active {
-      opacity: 0.8;
-    }
-    .tip {
-      font-size: 12px;
-      color: #888;
-      margin-top: 10px;
-    }
-    .box {
-      padding: 8px 10px;
-      border-radius: 8px;
-      background: #f0f4ff;
-      margin-top: 6px;
-    }
-    .note-show {
-      margin-top: 4px;
-      font-size: 13px;
-      color: #555;
-    }
-  </style>
-</head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<title>时序 · Time Toolkit</title>
+<style>
+:root{--bg:#f3f5f9;--surface:#fff;--text:#172437;--muted:#627084;--border:#dfe5ed;--soft:#edf1f6;--blue:#2759ba;--green:#16785d;--orange:#a65a13;--red:#bc4545;--purple:#7055a7;--shadow:0 5px 22px #1e365008;--radius:18px}html[data-theme=dark]{--bg:#10151e;--surface:#1b2330;--text:#e6edf7;--muted:#a5b1c4;--border:#344153;--soft:#253043;--blue:#86afff;--green:#65d9aa;--orange:#f5bc74;--red:#ff9a99;--purple:#c7adff;--shadow:none;color-scheme:dark}html[data-theme=light]{color-scheme:light}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.55 system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer;border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:9px;padding:8px 13px;font-weight:600;transition:background .15s,transform .15s}button:hover{background:var(--soft)}button:active{transform:translateY(1px)}button:disabled{opacity:.42;cursor:not-allowed}button.primary{background:var(--accent,var(--blue));color:white;border-color:transparent}html[data-theme=dark] button.primary{color:#101722}button.danger{color:var(--red)}button.small{font-size:12px;padding:5px 9px}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}input,textarea,select{min-width:0;width:100%;color:var(--text);background:var(--surface);border:1px solid var(--border);border-radius:9px;padding:8px 10px}input[type=checkbox]{width:auto;accent-color:var(--blue)}input[type=range]{padding:0;accent-color:var(--blue)}textarea{resize:vertical}label{display:block;font-size:12px;color:var(--muted);font-weight:600}label input,label select,label textarea{display:block;margin-top:4px}label.check{display:flex;align-items:center;gap:6px;font-weight:500}label.check input{margin:0}a{color:inherit;text-decoration:none}header{background:var(--surface);border-bottom:1px solid var(--border)}.topbar{max-width:1420px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 26px}.brand{display:flex;align-items:center;gap:12px}.logo{background:#2455b4;color:#fff;border-radius:13px;width:41px;height:41px;display:grid;place-items:center;font-size:24px}.brand h1{font-size:18px;margin:0;letter-spacing:.06em}.eyebrow{font-size:10px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:var(--muted)}.actions,.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.between{justify-content:space-between}.muted{color:var(--muted);font-size:12px}.nav{max-width:1420px;margin:auto;display:flex;gap:6px;padding:0 26px 10px;overflow-x:auto;white-space:nowrap}.nav a{color:var(--muted);font-size:12px;padding:5px 10px;border-radius:7px}.nav a:hover{background:var(--soft);color:var(--text)}main{max-width:1420px;margin:auto;padding:22px 26px 40px}.hero{background:#172c49;color:#f6f9ff;border-radius:22px;padding:26px 30px;display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center;position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:330px;height:330px;right:-130px;top:-170px;border:1px solid #ffffff19;border-radius:50%;box-shadow:0 0 0 35px #ffffff08,0 0 0 70px #ffffff05;pointer-events:none}.hero .eyebrow,.hero .muted{color:#b4c8e3}.clock{font-size:clamp(40px,7vw,78px);font-weight:650;letter-spacing:-.045em;line-height:1.15;font-variant-numeric:tabular-nums;margin:6px 0}.hero button{background:#ffffff12;color:white;border-color:#ffffff36}.hero aside{display:grid;grid-template-columns:repeat(2,minmax(100px,1fr));gap:10px;z-index:1}.metric{background:#ffffff0d;border:1px solid #ffffff18;border-radius:13px;padding:13px 17px}.metric b{display:block;font-size:26px;font-variant-numeric:tabular-nums}.hero.full{position:fixed;inset:0;z-index:50;border-radius:0;display:flex;flex-direction:column;justify-content:center;text-align:center}.hero.full .clock{font-size:clamp(58px,18vw,220px)}.hero.full aside{display:none}.hero.full .row{justify-content:center}.notice{margin:14px 0;display:flex;align-items:center;gap:10px;padding:10px 14px;border:1px solid var(--border);border-radius:12px;background:var(--surface);font-size:12px;color:var(--muted)}.dot{width:8px;height:8px;background:var(--green);border-radius:50%;flex:none}.notice.warn .dot{background:var(--orange)}.section-heading{display:flex;align-items:center;justify-content:space-between;margin:25px 0 12px;gap:10px}.section-heading h2{font-size:16px;margin:0}.dashboard{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}.card{--accent:var(--blue);background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;scroll-margin-top:18px;min-width:0}.card.green{--accent:var(--green)}.card.orange{--accent:var(--orange)}.card.red{--accent:var(--red)}.card.purple{--accent:var(--purple)}.card summary{display:flex;align-items:center;gap:10px;cursor:pointer;list-style:none}.card summary::-webkit-details-marker{display:none}.card summary:after{content:'−';margin-left:auto;color:var(--muted);font-size:20px}.card:not([open]) summary:after{content:'+'}.card h2{margin:0;font-size:16px}.card .icon{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:color-mix(in srgb,var(--accent) 12%,var(--surface));color:var(--accent);font-size:18px;font-weight:700}.content{margin-top:16px}.fields{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}.fields.two{grid-template-columns:repeat(2,minmax(0,1fr))}.fields.three{grid-template-columns:repeat(3,minmax(0,1fr))}.stack{display:grid;gap:10px}.readout{font-size:clamp(32px,4.5vw,49px);font-weight:650;font-variant-numeric:tabular-nums;letter-spacing:-.035em;line-height:1.15;color:var(--accent);overflow-wrap:anywhere}.center{text-align:center}.timerface{background:var(--soft);border-radius:13px;padding:18px 12px;margin-bottom:13px}.progress{height:6px;border-radius:20px;background:var(--border);overflow:hidden;margin:8px 0}.progress i{display:block;height:100%;background:var(--accent);border-radius:inherit;width:0;transition:width .15s linear}.task{border:1px solid var(--border);border-radius:12px;padding:12px;margin-top:9px}.task .readout{font-size:26px}.task-title{font-weight:650;overflow-wrap:anywhere;white-space:pre-wrap}.task .row{margin-top:7px}.task .between{margin-top:0}.pill{font-size:11px;background:var(--soft);padding:3px 8px;border-radius:20px;color:var(--muted);white-space:nowrap}.pill.running{color:var(--green)}.pill.due{color:var(--red)}.empty{padding:16px 6px;text-align:center;color:var(--muted);font-size:12px}.divider{height:1px;background:var(--border);margin:14px 0}.tablewrap{max-height:240px;overflow:auto}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:12px}th,td{text-align:left;padding:8px 5px;border-bottom:1px solid var(--border);overflow-wrap:anywhere}th{color:var(--muted);font-weight:600}tr.best td{color:var(--green)}tr.worst td{color:var(--red)}.ring{width:180px;max-width:100%;aspect-ratio:1;margin:14px auto;display:grid;place-items:center;position:relative}.ring svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}.ring .readout{font-size:40px}.ring .inside{position:relative;text-align:center}.tabs{display:flex;gap:5px;background:var(--soft);padding:4px;border-radius:10px}.tabs button{flex:1;background:transparent;border:0;font-size:12px;padding:7px 3px}.tabs button.active{background:var(--surface);color:var(--accent);box-shadow:0 1px 4px #0001}.pips{display:flex;justify-content:center;flex-wrap:wrap;gap:5px;margin:8px}.pips i{width:9px;height:9px;background:var(--border);border-radius:50%}.pips i.done{background:var(--accent)}.wide{grid-column:1/-1}.alarm-form{display:grid;gap:10px}.alarm-form .checks{display:flex;flex-wrap:wrap;gap:8px}.notes{min-height:160px;line-height:1.8}.result{background:var(--soft);padding:12px;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere}.footer{text-align:center;color:var(--muted);font-size:11px;margin-top:22px}.overlay{position:fixed;inset:0;background:#09121db0;display:grid;place-items:center;padding:16px;z-index:100;backdrop-filter:blur(3px)}.overlay[hidden], [hidden]{display:none!important}.modal{width:min(540px,100%);max-height:90vh;overflow:auto;background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:22px;box-shadow:0 20px 70px #0004}.modal h2{margin:0 0 5px;font-size:20px}.modal .task{border-color:var(--red)}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:150;max-width:90%;padding:10px 16px;background:#172c49;color:white;border-radius:10px;box-shadow:0 4px 18px #0003}.flash{animation:pulse 1.2s ease-in-out infinite alternate}@keyframes pulse{to{box-shadow:0 0 0 4px #d34b4b60}}.nowrap{white-space:nowrap}.grow{flex:1}.smalltext{font-size:12px}.queue-list{max-height:48vh;overflow:auto}.settings-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:760px){.topbar{padding:12px 14px}.nav{padding:0 14px 9px}main{padding:14px 12px 24px}.hero{padding:20px;grid-template-columns:1fr}.hero aside{grid-template-columns:repeat(2,1fr)}.dashboard{grid-template-columns:1fr;gap:12px}.card{padding:15px}.brand h1{font-size:15px}.brand .eyebrow{display:none}.topbar .actions button{padding:7px 9px;font-size:12px}.fields{gap:6px}.fields input{padding:8px 5px}.settings-grid{grid-template-columns:1fr}.section-heading{margin-top:20px}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head>
 <body>
-  <div class="card">
-    <h1>时间提醒小程序</h1>
-
-    <div class="row">
-      <label>当前时间：</label>
-      <div id="current-time">--:--:--</div>
-    </div>
-
-    <div class="row">
-      <label>设置多少时间之后提醒（天 / 时 / 分 / 秒）：</label>
-      <div class="inputs">
-        <div class="input-block">
-          <input type="number" id="days" min="0" value="0" />
-          <div style="font-size:12px;color:#666;">天</div>
-        </div>
-        <div class="input-block">
-          <input type="number" id="hours" min="0" value="0" />
-          <div style="font-size:12px;color:#666;">小时</div>
-        </div>
-        <div class="input-block">
-          <input type="number" id="minutes" min="0" value="0" />
-          <div style="font-size:12px;color:#666;">分钟</div>
-        </div>
-        <div class="input-block">
-          <input type="number" id="seconds" min="0" value="0" />
-          <div style="font-size:12px;color:#666;">秒</div>
-        </div>
-      </div>
-    </div>
-
-    <div class="row">
-      <label>备注（可选）：</label>
-      <textarea id="note" placeholder="例如：关火、开会、喝水、打电话……"></textarea>
-    </div>
-
-    <button id="set-btn">计算并设置提醒</button>
-
-    <div class="row">
-      <label>提醒的目标时间：</label>
-      <div class="box">
-        <span id="target-time">还未设置</span>
-        <div id="note-show" class="note-show"></div>
-      </div>
-    </div>
-
-    <div class="row">
-      <label>倒计时：</label>
-      <div class="box">
-        <span id="countdown">尚未开始</span>
-      </div>
-    </div>
-
-    <div class="tip">
-      提示：请保持此页面打开，到点会以弹窗的方式提醒你。如果关闭浏览器或系统清理后台，提醒可能无法触发。
-    </div>
-  </div>
-
-  <script>
-    // 格式化时间：YYYY-MM-DD HH:mm:ss
-    function formatDateTime(date) {
-      const y = date.getFullYear();
-      const m = String(date.getMonth() + 1).padStart(2, "0");
-      const d = String(date.getDate()).padStart(2, "0");
-      const hh = String(date.getHours()).padStart(2, "0");
-      const mm = String(date.getMinutes()).padStart(2, "0");
-      const ss = String(date.getSeconds()).padStart(2, "0");
-      return `${y}-${m}-${d} ${hh}:${mm}:${ss}`;
-    }
-
-    // 实时同步当前时间
-    const currentTimeEl = document.getElementById("current-time");
-    function updateCurrentTime() {
-      const now = new Date();
-      currentTimeEl.textContent = formatDateTime(now);
-    }
-    updateCurrentTime();
-    setInterval(updateCurrentTime, 1000);
-
-    const daysInput = document.getElementById("days");
-    const hoursInput = document.getElementById("hours");
-    const minutesInput = document.getElementById("minutes");
-    const secondsInput = document.getElementById("seconds");
-    const noteInput = document.getElementById("note");
-
-    const targetTimeEl = document.getElementById("target-time");
-    const noteShowEl = document.getElementById("note-show");
-    const countdownEl = document.getElementById("countdown");
-    const setBtn = document.getElementById("set-btn");
-
-    let reminderTimerId = null;
-    let countdownIntervalId = null;
-    let latestTargetTime = null;
-
-    function startCountdown() {
-      if (!latestTargetTime) return;
-
-      // 先清理旧的倒计时
-      if (countdownIntervalId !== null) {
-        clearInterval(countdownIntervalId);
-        countdownIntervalId = null;
-      }
-
-      const updateCountdown = () => {
-        const now = new Date();
-        let diffMs = latestTargetTime.getTime() - now.getTime();
-
-        if (diffMs <= 0) {
-          countdownEl.textContent = "0 天 0 时 0 分 0 秒";
-          clearInterval(countdownIntervalId);
-          countdownIntervalId = null;
-          return;
-        }
-
-        const totalSeconds = Math.floor(diffMs / 1000);
-        const d = Math.floor(totalSeconds / 86400);
-        const h = Math.floor((totalSeconds % 86400) / 3600);
-        const m = Math.floor((totalSeconds % 3600) / 60);
-        const s = totalSeconds % 60;
-
-        countdownEl.textContent =
-          d + " 天 " + h + " 时 " + m + " 分 " + s + " 秒";
-      };
-
-      updateCountdown(); // 立刻刷一次
-      countdownIntervalId = setInterval(updateCountdown, 1000);
-    }
-
-    setBtn.addEventListener("click", function () {
-      const d = parseInt(daysInput.value || "0", 10);
-      const h = parseInt(hoursInput.value || "0", 10);
-      const m = parseInt(minutesInput.value || "0", 10);
-      const s = parseInt(secondsInput.value || "0", 10);
-      const note = (noteInput.value || "").trim();
-
-      if ([d, h, m, s].some(v => isNaN(v))) {
-        alert("请输入合法的数字（天、时、分、秒）");
-        return;
-      }
-
-      if (d < 0 || h < 0 || m < 0 || s < 0) {
-        alert("天、小时、分钟、秒都不能为负数");
-        return;
-      }
-
-      if (d === 0 && h === 0 && m === 0 && s === 0) {
-        alert("天、时、分、秒不能全为 0，请至少设置一个大于 0");
-        return;
-      }
-
-      const now = new Date();
-      const addSeconds = d * 86400 + h * 3600 + m * 60 + s;
-      const addMs = addSeconds * 1000;
-      const target = new Date(now.getTime() + addMs);
-      latestTargetTime = target;
-
-      targetTimeEl.textContent = formatDateTime(target);
-      noteShowEl.textContent = note ? ("备注：" + note) : "";
-      countdownEl.textContent = "计算中……";
-
-      // 清除之前的提醒
-      if (reminderTimerId !== null) {
-        clearTimeout(reminderTimerId);
-        reminderTimerId = null;
-      }
-
-      const diff = target.getTime() - now.getTime();
-      if (diff <= 0) {
-        alert("目标时间已到或已过");
-        return;
-      }
-
-      // 设置新的提醒
-      reminderTimerId = setTimeout(function () {
-        let msg = "时间到了！现在是：" + formatDateTime(new Date());
-        if (note) {
-          msg += "\n\n备注：" + note;
-        }
-        alert(msg);
-        if ("vibrate" in navigator) {
-          navigator.vibrate(200);
-        }
-      }, diff);
-
-      // 启动倒计时
-      startCountdown();
-
-      alert(
-        "提醒已设置，将在 " +
-          d + " 天 " +
-          h + " 小时 " +
-          m + " 分钟 " +
-          s + " 秒后触发。"
-      );
-    });
-  </script>
-</body>
-</html>
+<header><div class="topbar"><div class="brand"><div class="logo" aria-hidden="true">◷</div><div><div class="eyebrow">Personal time workspace</div><h1>时序 · 时间管理工具</h1></div></div><div class="actions"><button id="themeBtn" title="切换浅色/深色">◐ 深色</button><button id="settingsBtn">⚙ 设置</button></div></div><nav class="nav" aria-label="模块导航"><a href="#countdown">倒计时</a><a href="#stopwatch">秒表</a><a href="#alarms">定时提醒</a><a href="#pomodoro">番茄时钟</a><a href="#interval">循环计时</a><a href="#calculator">时间计算</a><a href="#tasks">任务总览</a><a href="#history">历史统计</a><a href="#notes">备注</a></nav></header>
+<main><section class="hero" id="hero"><div><div class="eyebrow">Local time / 本地时间</div><div id="clock" class="clock">--:--:--</div><div id="dateLine">—</div><div class="row" style="margin-top:13px"><button class="small" id="fullscreenBtn">⛶ 全屏时钟</button><button class="small" id="formatBtn">24 小时制</button><span class="muted" id="zone"></span></div></div><aside><div class="metric"><div class="eyebrow">运行 / 等待</div><b id="activeCount">0</b></div><div class="metric"><div class="eyebrow">今日专注 / 分钟</div><b id="focusCount">0</b></div></aside></section>
+<div class="notice" id="status"><span class="dot"></span><span id="statusText">本地离线模式 · 正在检查存储</span><span class="grow"></span><button class="small" id="testSound">试听提醒</button></div>
+<div class="section-heading"><h2>计时工作台</h2><span class="muted">各模块独立运行 · 可折叠</span></div>
+<div class="dashboard">
+<details open class="card" id="countdown"><summary><span class="icon">⌛</span><div><h2>倒计时</h2><div class="muted">相对时长 · 多任务并行</div></div></summary><div class="content stack"><form id="countForm" class="stack"><div class="fields"><label>天<input id="cdD" type="number" min="0" max="36500" step="1" value="0" required></label><label>小时<input id="cdH" type="number" min="0" max="23" step="1" value="0" required></label><label>分钟<input id="cdM" type="number" min="0" max="59" step="1" value="25" required></label><label>秒<input id="cdS" type="number" min="0" max="59" step="1" value="0" required></label></div><div class="row" id="presets"><span class="muted">快捷</span></div><label>任务名称 / 备注<input id="cdName" maxlength="200" placeholder="例如：检查工作进度"></label><button class="primary" type="submit">＋ 新建并开始倒计时</button></form><div id="countList"></div></div></details>
+<details open class="card green" id="stopwatch"><summary><span class="icon">◴</span><div><h2>秒表 · 正计时</h2><div class="muted">百分之一秒显示 · 分段记录</div></div></summary><div class="content stack"><div class="timerface center"><div id="swTime" class="readout">00:00:00.00</div><div class="muted" id="swState">准备就绪</div></div><label>计时事项<input id="swName" maxlength="200" placeholder="例如：完成报告"></label><div class="row"><button class="primary" id="swToggle">开始</button><button id="swLap">计次</button><button id="swStop">停止并记录</button><button id="swReset">重置</button></div><div class="row between"><span class="muted" id="lapCount">0 个分段</span><button class="small" id="lapExport">导出 CSV</button></div><div class="tablewrap"><table><thead><tr><th>计次</th><th>分段耗时</th><th>累计耗时</th></tr></thead><tbody id="laps"></tbody></table></div></div></details>
+<details open class="card orange" id="alarms"><summary><span class="icon">♧</span><div><h2>定时提醒 · 闹钟</h2><div class="muted">指定日期时间 · 重复计划</div></div></summary><div class="content"><form id="alarmForm" class="alarm-form"><label>提醒名称<input id="alName" maxlength="200" placeholder="例如：参加会议"></label><label>目标日期与时间<input id="alDate" type="datetime-local" step="1" required></label><div class="fields two"><label>重复规则<select id="alRepeat"><option value="once">仅一次</option><option value="daily">每天</option><option value="weekdays">工作日（周一至五）</option><option value="weekly">每周</option><option value="monthly">每月</option><option value="custom">自定义星期</option></select></label><label>提前提醒<select id="alEarly"><option value="0">不提前</option><option value="5">提前 5 分钟</option><option value="10">提前 10 分钟</option><option value="30">提前 30 分钟</option></select></label></div><div class="checks" id="weekChecks" hidden></div><div class="row"><button type="submit" class="primary grow" id="alSubmit">＋ 添加提醒</button><button type="button" id="alCancel" hidden>取消编辑</button></div></form><div id="alarmList"></div></div></details>
+<details open class="card red" id="pomodoro"><summary><span class="icon">◎</span><div><h2>番茄时钟</h2><div class="muted">专注与休息 · 周期管理</div></div></summary><div class="content stack"><div class="tabs" id="pomTabs"><button data-phase="focus">专注</button><button data-phase="short">短休息</button><button data-phase="long">长休息</button></div><div class="ring"><svg viewBox="0 0 180 180" aria-hidden="true"><circle cx="90" cy="90" r="80" fill="none" stroke="var(--border)" stroke-width="7"/><circle id="pomRing" cx="90" cy="90" r="80" fill="none" stroke="var(--accent)" stroke-width="7" stroke-linecap="round" stroke-dasharray="502.655" stroke-dashoffset="0"/></svg><div class="inside"><div id="pomTime" class="readout">25:00</div><span class="muted" id="pomLabel">准备专注</span></div></div><div id="pomPips" class="pips"></div><div class="center muted" id="pomStats"></div><label>专注任务<input id="pomName" maxlength="200" placeholder="本轮要完成的事情"></label><div class="row" style="justify-content:center"><button class="primary" id="pomToggle">开始</button><button id="pomReset">重置</button><button id="pomSkip">跳过阶段</button></div><details><summary class="smalltext">番茄参数设置</summary><div class="stack" style="margin-top:10px"><div class="fields"><label>专注/分<input id="pFocus" type="number" min="1" max="1440" step="1"></label><label>短休/分<input id="pShort" type="number" min="1" max="1440" step="1"></label><label>长休/分<input id="pLong" type="number" min="1" max="1440" step="1"></label><label>长休周期<input id="pCycle" type="number" min="1" max="30" step="1"></label></div><div class="fields two"><label>每日目标<input id="pGoal" type="number" min="1" max="100" step="1"></label><div><label class="check"><input type="checkbox" id="pAutoBreak">自动开始休息</label><label class="check"><input type="checkbox" id="pAutoFocus">自动开始专注</label></div></div><button id="pSave">保存番茄设置</button></div></details></div></details>
+<details open class="card purple" id="interval"><summary><span class="icon">↻</span><div><h2>循环间隔计时</h2><div class="muted">自定义阶段 · 自动循环</div></div></summary><div class="content stack"><div class="timerface center"><div class="muted" id="intLabel">第 1 轮 · 准备开始</div><div class="readout" id="intTime">00:40:00</div><div class="progress"><i id="intProgress"></i></div></div><div id="intSteps" class="stack"></div><div class="row"><button class="small" id="intAdd">＋ 添加阶段</button><label style="display:flex;align-items:center;gap:6px">循环轮数<input id="intRounds" type="number" min="1" max="100" value="3" style="width:65px;margin:0"></label></div><div class="row"><button class="primary" id="intToggle">开始</button><button id="intSkip">跳过阶段</button><button id="intReset">重置</button></div></div></details>
+<details open class="card" id="calculator"><summary><span class="icon">±</span><div><h2>时间计算器</h2><div class="muted">日期加减 · 两时间差值</div></div></summary><div class="content stack"><div class="tabs" id="calcTabs"><button data-mode="add" class="active">时间加减</button><button data-mode="diff">时间差</button></div><label>起始时间<input id="calcStart" type="datetime-local" step="1"></label><div id="calcAddFields" class="stack"><label>运算方式<select id="calcOp"><option value="1">加上时长</option><option value="-1">减去时长</option></select></label><div class="fields"><label>天<input id="caD" type="number" min="0" max="36500" value="0"></label><label>小时<input id="caH" type="number" min="0" max="23" value="1"></label><label>分钟<input id="caM" type="number" min="0" max="59" value="0"></label><label>秒<input id="caS" type="number" min="0" max="59" value="0"></label></div></div><label id="calcEndField" hidden>结束时间<input id="calcEnd" type="datetime-local" step="1"></label><div class="row"><button class="primary" id="calcRun">计算</button><button id="calcNow">起始设为现在</button><button id="calcCopy">复制结果</button></div><div class="result" id="calcResult" aria-live="polite">等待计算</div><span class="muted">按实际经过的毫秒计算；跨夏令时可能与日历天数不同。</span></div></details>
+<details open class="card wide" id="tasks"><summary><span class="icon">☷</span><div><h2>任务总览</h2><div class="muted">统一查看运行、暂停、等待及到期状态</div></div></summary><div class="content"><div class="tablewrap"><table><thead><tr><th>类型</th><th>任务</th><th>状态</th><th>时间 / 目标</th><th>操作</th></tr></thead><tbody id="taskRows"></tbody></table></div></div></details>
+<details open class="card wide green" id="history"><summary><span class="icon">▥</span><div><h2>历史记录与统计</h2><div class="muted">本地计时日志 · 完成事件</div></div></summary><div class="content stack"><div class="fields three"><div class="result"><span class="muted">今日专注（完整轮次）</span><div class="readout" style="font-size:26px" id="histFocus">0 分钟</div></div><div class="result"><span class="muted">今日完成番茄</span><div class="readout" style="font-size:26px" id="histPom">0</div></div><div class="result"><span class="muted">今日记录</span><div class="readout" style="font-size:26px" id="histTotal">0</div></div></div><div class="row"><label>日期筛选<input id="histDate" type="date"></label><label>类型<select id="histType"><option value="">全部</option><option>倒计时</option><option>秒表</option><option>闹钟</option><option>番茄专注</option><option>番茄休息</option><option>循环阶段</option></select></label><span class="grow"></span><button class="small" id="histExport">导出 CSV</button><button class="small danger" id="histClear">清空历史</button></div><div class="tablewrap"><table><thead><tr><th>完成时间</th><th>类型</th><th>事项</th><th>时长 / 说明</th></tr></thead><tbody id="histRows"></tbody></table></div></div></details>
+<details open class="card wide purple" id="notes"><summary><span class="icon">✎</span><div><h2>自由备注栏</h2><div class="muted">随手记录 · 自动保存 · 独立于计时任务</div></div></summary><div class="content stack"><textarea id="noteText" class="notes" placeholder="记录计划、待办、灵感或计时结果……" aria-label="自由备注"></textarea><div class="row between"><span class="muted" id="noteInfo">0 字 · 1 行</span><div class="row"><button class="small" id="noteStamp">插入当前时间</button><button class="small" id="noteCopy">复制</button><button class="small" id="noteExport">导出 TXT</button><button class="small danger" id="noteClear">清空</button></div></div></div></details>
+</div><footer class="footer">时序 Time Toolkit · V1.0 · 独立离线网页 · 数据保留于当前浏览器<br>请保持网页运行；关闭、休眠、锁屏时无法保证准时提醒。建议定期导出备份。</footer></main>
+<div class="overlay" id="settingsOverlay" hidden><section class="modal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle"><div class="row between"><h2 id="settingsTitle">偏好设置</h2><button id="settingsClose">关闭</button></div><div class="stack"><div class="settings-grid"><label>提醒方式<select id="soundMode"><option value="continuous">持续响铃，手动确认</option><option value="10sec">响铃约 10 秒</option><option value="once">仅响一次</option><option value="silent">仅视觉提示</option></select></label><label>音量 <span id="volumeLabel"></span><input id="volume" type="range" min="0" max="100"></label><label>显示秒数<select id="showSeconds"><option value="yes">显示</option><option value="no">隐藏</option></select></label><label>自定义提示音（本地音频 ≤ 1 MB）<input id="soundFile" type="file" accept="audio/*"></label></div><div class="row"><button id="soundDefault">恢复默认提示音</button><button id="notifyEnable">申请系统通知权限</button></div><span class="muted" id="notifyStatus"></span><div class="divider"></div><strong>数据备份与恢复</strong><div class="row"><button id="backupExport">导出 JSON 备份</button><button id="backupImport">导入 JSON 备份</button><input type="file" id="backupFile" accept=".json,application/json" hidden></div><span class="muted">导入会替换当前任务、备注、设置与历史；导入前建议备份。历史记录保留最近 2000 条。</span><div class="divider"></div><strong>快捷键</strong><div class="muted">Alt + S：秒表开始 / 暂停；Alt + P：番茄开始 / 暂停；Alt + T：全屏时钟；Esc：退出全屏或关闭设置。输入文字时不触发快捷键。</div><div class="notice warn"><span class="dot"></span><span>浏览器可能限制本地文件存储、声音及通知；后台冻结或关闭网页无法保证提醒。首次操作会尝试启用声音。</span></div></div></section></div>
+<div class="overlay" id="alarmOverlay" hidden><section class="modal" role="dialog" aria-modal="true" aria-labelledby="ringTitle"><div class="row between"><h2 id="ringTitle">⏰ 时间到了</h2><button id="muteAlarm">停止声音</button></div><p class="muted">确认提醒，或设置稍后再次提醒。其他计时任务继续运行。</p><div id="ringList" class="queue-list"></div><div class="row" style="margin-top:14px"><button class="primary" id="ackAll">全部确认</button></div></section></div>
+<div id="toast" class="toast" role="status" hidden></div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), KEY='shixu-time-toolkit-v1', MAXH=2000, MIN=60000, DAY=86400000;
+const uid=()=>globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+'-'+Math.random().toString(36).slice(2); const now=()=>Date.now();
+const defaultState=()=>({version:1,settings:{theme:'light',hour24:true,seconds:true,sound:'continuous',volume:65,audio:'',notify:false},counts:[],alarms:[],sw:{status:'idle',elapsed:0,start:0,laps:[],name:''},pom:{status:'idle',phase:'focus',remaining:25*MIN,end:0,done:0,name:'',config:{focus:25,short:5,long:15,cycle:4,goal:8,autoBreak:false,autoFocus:false}},interval:{status:'idle',steps:[{name:'工作',seconds:2400},{name:'休息',seconds:600}],rounds:3,index:0,round:1,remaining:2400000,end:0},history:[],notes:'',queue:[],snoozes:[]});
+let state=defaultState(),storageOK=true,loadError='',editingAlarm=null,calcMode='add',toastTimer,mutedQueue=false,ringStart=0,ringTimer=null,ctx=null,audioNode=null,oscillators=[],lastSecond=-1,lastClock='',historyFilterDirty=true,swMono=null;
+const obj=x=>x&&typeof x==='object'&&!Array.isArray(x), num=(x,min,max)=>typeof x==='number'&&Number.isFinite(x)&&x>=min&&x<=max, int=(x,min,max)=>num(x,min,max)&&Number.isInteger(x), str=(x,max=200)=>typeof x==='string'&&x.length<=max, bool=x=>typeof x==='boolean', one=(x,a)=>a.includes(x), time=x=>num(x,0,8640000000000000), dur=x=>num(x,0,36600*DAY), status=x=>one(x,['idle','running','paused','done']);
+function validState(s){if(!obj(s)||s.version!==1||!obj(s.settings))return false;const a=s.settings,p=s.pom,w=s.sw,i=s.interval;return one(a.theme,['light','dark'])&&bool(a.hour24)&&bool(a.seconds)&&one(a.sound,['continuous','10sec','once','silent'])&&int(a.volume,0,100)&&str(a.audio,1500000)&&(!a.audio||/^data:audio\/[a-z0-9.+-]+;base64,[a-z0-9+/=]+$/i.test(a.audio))&&bool(a.notify)&&Array.isArray(s.counts)&&s.counts.length<=200&&s.counts.every(x=>obj(x)&&str(x.id,100)&&str(x.name)&&status(x.status)&&dur(x.total)&&x.total>0&&dur(x.remaining)&&time(x.end)&&time(x.finished))&&Array.isArray(s.alarms)&&s.alarms.length<=200&&s.alarms.every(x=>obj(x)&&str(x.id,100)&&str(x.name)&&time(x.next)&&time(x.anchor)&&one(x.repeat,['once','daily','weekdays','weekly','monthly','custom'])&&Array.isArray(x.days)&&x.days.every(d=>int(d,0,6))&&(x.repeat!=='custom'||x.days.length>0)&&one(x.early,[0,5,10,30])&&bool(x.earlySent)&&bool(x.enabled)&&bool(x.done))&&obj(w)&&status(w.status)&&dur(w.elapsed)&&time(w.start)&&str(w.name)&&Array.isArray(w.laps)&&w.laps.length<=1000&&w.laps.every(x=>dur(x))&&w.laps.every((x,j)=>j===0||x>=w.laps[j-1])&&obj(p)&&status(p.status)&&one(p.phase,['focus','short','long'])&&dur(p.remaining)&&time(p.end)&&int(p.done,0,1000000)&&str(p.name)&&obj(p.config)&&['focus','short','long'].every(k=>int(p.config[k],1,1440))&&int(p.config.cycle,1,30)&&int(p.config.goal,1,100)&&bool(p.config.autoBreak)&&bool(p.config.autoFocus)&&obj(i)&&status(i.status)&&Array.isArray(i.steps)&&i.steps.length>=1&&i.steps.length<=30&&i.steps.every(x=>obj(x)&&str(x.name)&&int(x.seconds,1,86400))&&int(i.rounds,1,100)&&int(i.index,0,i.steps.length-1)&&int(i.round,1,i.rounds)&&dur(i.remaining)&&time(i.end)&&Array.isArray(s.history)&&s.history.length<=MAXH&&s.history.every(x=>obj(x)&&time(x.at)&&str(x.type,40)&&str(x.name)&&dur(x.duration)&&str(x.detail,500))&&str(s.notes,1000000)&&Array.isArray(s.queue)&&s.queue.length<=1000&&s.queue.every(x=>obj(x)&&str(x.id,100)&&str(x.source,100)&&str(x.title,250)&&str(x.detail,500)&&time(x.at))&&Array.isArray(s.snoozes)&&s.snoozes.length<=1000&&s.snoozes.every(x=>obj(x)&&str(x.id,100)&&str(x.source,100)&&str(x.title,250)&&str(x.detail,500)&&time(x.at));}
+function load(){try{let raw=localStorage.getItem(KEY);if(raw){let v=JSON.parse(raw);if(validState(v))state=v;else loadError='存储数据格式异常，未载入旧数据';}}catch(e){storageOK=false;loadError='当前浏览器无法读取本地存储';}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));storageOK=true;}catch(e){storageOK=false;}updateStatus();}
+function updateStatus(){const t=$('statusText');if(!t)return;t.textContent=(loadError?loadError+' · ':'')+(storageOK?'本地离线 · 自动保存已启用':'本地离线 · 保存不可用，请导出备份')+' · 请保持网页运行';$('status').classList.toggle('warn',!storageOK||!!loadError);}
+function toast(s){$('toast').textContent=s;$('toast').hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').hidden=true,3000);}
+function pad(n){return String(n).padStart(2,'0');}function dateKey(t=now()){let d=new Date(t);return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;}function dateInput(t=now()){let d=new Date(t);return `${dateKey(t)}T${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;}function dateText(t){return dateInput(t).replace('T',' ');}function timeText(t){return dateInput(t).slice(11);}function format(ms,centi=false){let n=Math.max(0,centi?Math.floor(ms/10):Math.ceil(ms/1000)),c=centi?n%100:0,s=centi?Math.floor(n/100):n,d=Math.floor(s/86400),h=Math.floor(s/3600)%24,m=Math.floor(s/60)%60;return (d?d+'天 ':'')+`${pad(h)}:${pad(m)}:${pad(s%60)}`+(centi?'.'+pad(c):'');}function mmss(ms){let s=Math.max(0,Math.ceil(ms/1000));return `${pad(Math.floor(s/60))}:${pad(s%60)}`;}function left(x,t=now()){return x.status==='running'?Math.max(0,x.end-t):x.remaining;}function swElapsed(){let w=state.sw;return w.elapsed+(w.status==='running'?Math.max(0,swMono===null?now()-w.start:performance.now()-swMono):0);}
+function h(tag,text,cls){let e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e;}function btn(text,fn,cls='small'){let b=h('button',text,cls);b.type='button';b.addEventListener('click',fn);return b;}function empty(el,text){el.replaceChildren(h('div',text,'empty'));}function row(...children){let e=h('div',undefined,'row');e.append(...children);return e;}function cell(tr,text){let td=h('td',text);tr.append(td);return td;}function pill(s){return h('span',({running:'运行中',paused:'已暂停',idle:'待开始',done:'已完成',due:'待确认',waiting:'等待',disabled:'已禁用'})[s]||s,'pill '+s);}
+function readInt(id,min,max){let e=$(id),v=Number(e.value);if(e.value.trim()===''||!int(v,min,max)){e.focus();throw Error('请输入 '+min+' 至 '+max+' 的整数');}return v;}function duration(prefix){return (readInt(prefix+'D',0,36500)*86400+readInt(prefix+'H',0,23)*3600+readInt(prefix+'M',0,59)*60+readInt(prefix+'S',0,59))*1000;}function guarded(fn){return e=>{try{fn(e);}catch(err){toast(err.message||'操作失败');}};}
+function log(type,name,duration=0,detail='',at=now()){state.history.unshift({type,name,duration,detail,at});state.history.sort((a,b)=>b.at-a.at);state.history=state.history.slice(0,MAXH);historyFilterDirty=true;}function todayStats(){let k=dateKey(),a=state.history.filter(x=>dateKey(x.at)===k),f=a.filter(x=>x.type==='番茄专注');return {count:a.length,pom:f.length,minutes:Math.round(f.reduce((s,x)=>s+x.duration,0)/60000*10)/10};}
+function download(name,text,type){const a=h('a');let u=URL.createObjectURL(new Blob([text],{type}));a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),30000);}function csv(rows){return '\ufeff'+rows.map(r=>r.map(v=>{let s=String(v??'');if(/^[\s]*[=+\-@]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"';}).join(',')).join('\r\n');}async function copy(text){try{await navigator.clipboard.writeText(text);toast('已复制');}catch{let e=h('textarea');e.value=text;e.style.position='fixed';e.style.opacity='0';document.body.append(e);e.select();let ok=false;try{ok=document.execCommand('copy');}catch{}e.remove();toast(ok?'已复制':'复制不可用，请手动选择内容');}}
+function unlockAudio(){try{if(!ctx){const C=window.AudioContext||window.webkitAudioContext;if(C)ctx=new C();}if(ctx?.state==='suspended')ctx.resume().catch(()=>{});}catch{}}document.addEventListener('pointerdown',unlockAudio,{passive:true});document.addEventListener('keydown',unlockAudio);
+function stopSound(){if(audioNode){audioNode.pause();audioNode=null;}for(const o of oscillators){try{o.stop();}catch{}}oscillators=[];clearInterval(ringTimer);ringTimer=null;}
+function beep(){if(state.settings.volume===0)return;if(state.settings.audio){try{if(audioNode)audioNode.pause();audioNode=new Audio(state.settings.audio);audioNode.volume=state.settings.volume/100;audioNode.play().catch(()=>tone());return;}catch{}}tone();}
+function tone(){unlockAudio();if(!ctx||ctx.state!=='running')return;const v=state.settings.volume/100;for(let j=0;j<3;j++){let o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime+j*.24;o.type='sine';o.frequency.value=[660,880,990][j];g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.18*v,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.19);o.connect(g).connect(ctx.destination);oscillators.push(o);o.onended=()=>{oscillators=oscillators.filter(x=>x!==o);o.disconnect();g.disconnect();};o.start(t);o.stop(t+.2);}}
+function startRing(){stopSound();if(!state.queue.length||mutedQueue||state.settings.sound==='silent')return;ringStart=now();beep();if(state.settings.sound!=='once')ringTimer=setInterval(()=>{if(!state.queue.length||mutedQueue||(state.settings.sound==='10sec'&&now()-ringStart>=10000)){stopSound();return;}beep();},2200);}
+function enqueue(source,title,detail,at=now()){let wasEmpty=!state.queue.length;if(state.queue.length>=1000)state.queue.shift();state.queue.push({id:uid(),source,title:title.slice(0,250),detail:detail.slice(0,500),at});if(wasEmpty){mutedQueue=false;startRing();}if(state.settings.notify&&'Notification'in window&&Notification.permission==='granted'){try{new Notification(title,{body:detail});}catch{}}try{navigator.vibrate?.([180,100,180]);}catch{}renderQueue();}
+function acknowledge(id,mins=0){let q=state.queue.find(x=>x.id===id);if(!q)return;if(mins){if(state.snoozes.length>=1000){toast('稍后提醒数量已达上限');return;}state.snoozes.push({...q,id:uid(),at:now()+mins*MIN});}state.queue=state.queue.filter(x=>x.id!==id);if(!state.queue.length){stopSound();mutedQueue=false;}renderQueue();save();renderTasks();}
+function renderQueue(){let q=state.queue,overlay=$('alarmOverlay');overlay.hidden=!q.length;$('ringList').replaceChildren();for(let x of q){let b=h('div',undefined,'task');b.append(h('div',x.title,'task-title'),h('div',x.detail+' · '+dateText(x.at),'muted'),row(btn('确认',()=>acknowledge(x.id),'primary small'),...[1,5,10].map(m=>btn('稍后 '+m+' 分钟',()=>acknowledge(x.id,m)))));$('ringList').append(b);}document.title=q.length?'('+q.length+') ⏰ 时间到了 · 时序':'时序 · Time Toolkit';}
+$('muteAlarm').onclick=()=>{mutedQueue=true;stopSound();};$('ackAll').onclick=()=>{state.queue=[];mutedQueue=false;stopSound();renderQueue();save();renderTasks();};$('testSound').onclick=()=>{unlockAudio();beep();toast('已尝试播放提示音，请检查设备音量');};
+function countdownAction(id,action){let x=state.counts.find(x=>x.id===id);if(!x)return;let t=now();switch(action){case 'toggle':if(x.status==='running'){x.remaining=left(x,t);x.status='paused';}else if(x.status==='paused'||x.status==='idle'){x.end=t+x.remaining;x.status='running';}break;case 'reset':x.status='idle';x.remaining=x.total;x.end=0;x.finished=0;break;case 'delete':if(!confirm('删除此倒计时？'))return;state.counts=state.counts.filter(a=>a.id!==id);state.queue=state.queue.filter(a=>a.source!==id);state.snoozes=state.snoozes.filter(a=>a.source!==id);if(!state.queue.length)stopSound();renderQueue();break;case 'rename':{let n=prompt('修改任务名称 / 备注',x.name);if(n===null)return;x.name=n.trim().slice(0,200)||'倒计时';break;}default:{let delta=Number(action)*MIN;if(x.status==='done')return;let r=left(x,t),n=Math.max(1000,r+delta);if(n>36600*DAY){toast('时长超出限制');return;}x.total=Math.max(n,x.total+n-r);x.remaining=n;if(x.status==='running')x.end=t+n;break;}}save();renderCounts();renderTasks();tick();}
+for(let m of [1,5,10,15,25,30,60])$('presets').append(btn(m+'分',()=>{$('cdD').value=0;$('cdH').value=Math.floor(m/60);$('cdM').value=m%60;$('cdS').value=0;}));
+$('countForm').onsubmit=guarded(e=>{e.preventDefault();let d=duration('cd');if(!d)throw Error('倒计时时长必须大于 0');if(state.counts.length>=200)throw Error('任务数量已达上限，请删除旧任务');state.counts.push({id:uid(),name:$('cdName').value.trim()||'倒计时',total:d,remaining:d,end:now()+d,status:'running',finished:0});$('cdName').value='';save();renderCounts();renderTasks();tick();});
+function renderCounts(){let el=$('countList');el.replaceChildren();if(!state.counts.length)return empty(el,'暂无倒计时，设置时长后开始。');for(let x of state.counts){let b=h('div',undefined,'task'),title=row(h('span',x.name,'task-title grow'),pill(x.status));let display=h('div','', 'readout');display.dataset.count=x.id;let meta=h('div','','muted');meta.dataset.countMeta=x.id;let progress=h('div',undefined,'progress'),bar=h('i');bar.dataset.countBar=x.id;progress.append(bar);let controls=row();if(x.status!=='done'){controls.append(btn(x.status==='running'?'暂停':x.status==='paused'?'继续':'开始',()=>countdownAction(x.id,'toggle'),'small primary'),...[1,5,-1].map(m=>btn((m>0?'+':'')+m+'分',()=>countdownAction(x.id,String(m)))));}controls.append(btn('重置',()=>countdownAction(x.id,'reset')),btn('编辑备注',()=>countdownAction(x.id,'rename')),btn('删除',()=>countdownAction(x.id,'delete'),'small danger'));b.append(title,display,progress,meta,controls);el.append(b);}updateCounts(now());}
+function updateCounts(t){let map=new Map(state.counts.map(x=>[x.id,x]));for(let e of document.querySelectorAll('[data-count]')){let x=map.get(e.dataset.count);if(x)e.textContent=x.status==='done'?'超时 '+format(t-x.finished):format(left(x,t));}for(let e of document.querySelectorAll('[data-count-meta]')){let x=map.get(e.dataset.countMeta);if(x)e.textContent=x.status==='running'?'预计结束：'+dateText(x.end):x.status==='done'?'到期：'+dateText(x.finished):'设定时长：'+format(x.total);}for(let e of document.querySelectorAll('[data-count-bar]')){let x=map.get(e.dataset.countBar);if(x)e.style.width=Math.min(100,left(x,t)/x.total*100)+'%';}}
+$('swName').oninput=()=>{state.sw.name=$('swName').value;save();};$('swToggle').onclick=()=>{let w=state.sw;if(w.status==='running'){w.elapsed=swElapsed();w.start=0;swMono=null;w.status='paused';}else{if(w.status==='done'){w.elapsed=0;w.laps=[];}w.start=now();swMono=performance.now();w.status='running';}save();renderSW();renderTasks();};$('swLap').onclick=()=>{if(state.sw.status!=='running')return;if(state.sw.laps.length>=1000)return toast('计次已达上限');state.sw.laps.push(swElapsed());save();renderSW();};$('swStop').onclick=()=>{let w=state.sw;if(!['running','paused'].includes(w.status))return;w.elapsed=swElapsed();w.start=0;swMono=null;w.status='done';log('秒表',w.name||'秒表',w.elapsed,`${w.laps.length} 个分段`);save();renderSW();renderTasks();};$('swReset').onclick=()=>{if(swElapsed()>0&&!confirm('清除当前秒表和分段记录？'))return;state.sw={status:'idle',elapsed:0,start:0,laps:[],name:state.sw.name};swMono=null;save();renderSW();renderTasks();};
+function lapData(){return state.sw.laps.map((x,i)=>({i:i+1,total:x,split:x-(state.sw.laps[i-1]||0)}));}function renderSW(){let w=state.sw;$('swName').value=w.name;$('swToggle').textContent=w.status==='running'?'暂停':w.status==='paused'?'继续':'开始';$('swLap').disabled=w.status!=='running';$('swStop').disabled=!['running','paused'].includes(w.status);$('swReset').disabled=w.status==='idle';$('swState').textContent=({idle:'准备就绪',running:'正在计时',paused:'已暂停',done:'已完成并保存'})[w.status];$('lapCount').textContent=w.laps.length+' 个分段';let a=lapData(),max=Math.max(...a.map(x=>x.split)),min=Math.min(...a.map(x=>x.split));$('laps').replaceChildren();for(let x of a.slice().reverse()){let tr=h('tr');if(a.length>1&&max!==min)tr.className=x.split===min?'best':x.split===max?'worst':'';cell(tr,String(x.i));cell(tr,format(x.split,true));cell(tr,format(x.total,true));$('laps').append(tr);}$('swTime').textContent=format(swElapsed(),true);}
+$('lapExport').onclick=()=>download('秒表分段-'+dateKey()+'.csv',csv([['计次','分段耗时','累计耗时'],...lapData().map(x=>[x.i,format(x.split,true),format(x.total,true)])]),'text/csv;charset=utf-8');
+const repeatNames={once:'单次',daily:'每日',weekdays:'工作日',weekly:'每周',monthly:'每月',custom:'自定义星期'};for(let i=0;i<7;i++){let l=h('label',undefined,'check'),c=h('input');c.type='checkbox';c.value=i;c.className='weekday';l.append(c,document.createTextNode('日一二三四五六'[i]));$('weekChecks').append(l);}$('alRepeat').onchange=()=>{$('weekChecks').hidden=$('alRepeat').value!=='custom';};
+function nextAlarm(a,after){let anchor=new Date(a.anchor),d=new Date(after);if(a.repeat==='once')return a.anchor>after?a.anchor:0;const apply=x=>{x.setHours(anchor.getHours(),anchor.getMinutes(),anchor.getSeconds(),anchor.getMilliseconds());return x;};if(a.repeat==='monthly'){let y=d.getFullYear(),m=d.getMonth();for(let j=0;j<24;j++){let x=new Date(y,m+j,1),max=new Date(x.getFullYear(),x.getMonth()+1,0).getDate();x.setDate(Math.min(anchor.getDate(),max));apply(x);if(x.getTime()>after&&x.getTime()>=a.anchor)return x.getTime();}return 0;}for(let j=0;j<15;j++){let x=new Date(d.getFullYear(),d.getMonth(),d.getDate()+j);apply(x);let day=x.getDay();let ok=a.repeat==='daily'||a.repeat==='weekdays'&&day>=1&&day<=5||a.repeat==='weekly'&&day===anchor.getDay()||a.repeat==='custom'&&a.days.includes(day);if(ok&&x.getTime()>after&&x.getTime()>=a.anchor)return x.getTime();}return 0;}
+function resetAlarmForm(){editingAlarm=null;$('alName').value='';$('alDate').value=dateInput(now()+3600000);$('alRepeat').value='once';$('alEarly').value='0';for(let c of document.querySelectorAll('.weekday'))c.checked=false;$('weekChecks').hidden=true;$('alSubmit').textContent='＋ 添加提醒';$('alCancel').hidden=true;}$('alCancel').onclick=resetAlarmForm;
+$('alarmForm').onsubmit=guarded(e=>{e.preventDefault();let t=+new Date($('alDate').value),n=now(),repeat=$('alRepeat').value,days=[...document.querySelectorAll('.weekday:checked')].map(c=>Number(c.value));if(!Number.isFinite(t)||t<=n)throw Error('请选择未来的日期与时间');if(repeat==='custom'&&!days.length)throw Error('请选择至少一个星期');if(!editingAlarm&&state.alarms.length>=200)throw Error('提醒数量已达上限');let a={id:editingAlarm||uid(),name:$('alName').value.trim()||'定时提醒',anchor:t,next:t,repeat,days,early:Number($('alEarly').value),earlySent:false,enabled:true,done:false};if(repeat!=='once'){a.next=nextAlarm(a,Math.max(n,t-1));if(!a.next)throw Error('无法计算下一次提醒');}let idx=state.alarms.findIndex(x=>x.id===editingAlarm);if(idx>=0)state.alarms[idx]=a;else state.alarms.push(a);resetAlarmForm();save();renderAlarms();renderTasks();tick();});
+function alarmAction(id,action){let a=state.alarms.find(x=>x.id===id);if(!a)return;if(action==='edit'){editingAlarm=id;$('alName').value=a.name;$('alDate').value=dateInput(a.next>now()?a.next:now()+3600000);$('alRepeat').value=a.repeat;$('alEarly').value=String(a.early);for(let c of document.querySelectorAll('.weekday'))c.checked=a.days.includes(Number(c.value));$('weekChecks').hidden=a.repeat!=='custom';$('alSubmit').textContent='保存修改';$('alCancel').hidden=false;$('alName').focus();return;}if(action==='delete'){if(!confirm('删除此提醒？'))return;state.alarms=state.alarms.filter(x=>x.id!==id);state.queue=state.queue.filter(x=>x.source!==id);state.snoozes=state.snoozes.filter(x=>x.source!==id);if(!state.queue.length)stopSound();renderQueue();if(editingAlarm===id)resetAlarmForm();}else if(action==='toggle'){if(a.enabled)a.enabled=false;else{if(a.repeat==='once'&&a.next<=now()){toast('单次提醒已过期，请编辑目标时间');return;}if(a.repeat!=='once'&&a.next<=now())a.next=nextAlarm(a,now());a.enabled=true;a.done=false;a.earlySent=false;}}save();renderAlarms();renderTasks();}
+function renderAlarms(){let el=$('alarmList');el.replaceChildren();if(!state.alarms.length)return empty(el,'暂无定时提醒。');for(let a of state.alarms.slice().sort((x,y)=>x.next-y.next)){let b=h('div',undefined,'task'),meta=h('div','','muted');meta.dataset.alarmLeft=a.id;b.append(row(h('span',a.name,'task-title grow'),pill(a.done?'done':a.enabled?'waiting':'disabled')),h('div',dateText(a.next),'task-title'),h('div',repeatNames[a.repeat]+(a.early?' · 提前 '+a.early+' 分钟':'')+(a.repeat==='custom'?' · 周'+a.days.map(d=>'日一二三四五六'[d]).join('、'):''),'muted'),meta,row(btn(a.enabled?'禁用':'启用',()=>alarmAction(a.id,'toggle')),btn('编辑',()=>alarmAction(a.id,'edit')),btn('删除',()=>alarmAction(a.id,'delete'),'small danger')));el.append(b);}updateAlarms(now());}
+function updateAlarms(t){let m=new Map(state.alarms.map(a=>[a.id,a]));for(let e of document.querySelectorAll('[data-alarm-left]')){let a=m.get(e.dataset.alarmLeft);if(a)e.textContent=a.enabled?'剩余 '+format(a.next-t):a.done?'已完成':'已禁用';}}
+const phaseNames={focus:'专注',short:'短休息',long:'长休息'};function phaseDuration(p=state.pom){return p.config[p.phase]*MIN;}function setPhase(phase,run=false,base=now()){let p=state.pom;p.phase=phase;p.remaining=phaseDuration(p);p.end=run?base+p.remaining:0;p.status=run?'running':'idle';}function advancePom(completed,t){let p=state.pom,prev=p.phase;if(completed&&prev==='focus')p.done++;let next=prev==='focus'?(completed&&p.done%p.config.cycle===0?'long':'short'):'focus';let auto=completed&&(next==='focus'?p.config.autoFocus:p.config.autoBreak);setPhase(next,auto,t);}
+$('pomTabs').onclick=e=>{let phase=e.target.dataset.phase;if(!phase||phase===state.pom.phase)return;if(['running','paused'].includes(state.pom.status)&&!confirm('切换阶段将结束本轮计时，继续？'))return;setPhase(phase);save();renderPom();renderTasks();};$('pomName').oninput=()=>{state.pom.name=$('pomName').value;save();};$('pomToggle').onclick=()=>{let p=state.pom;if(p.status==='running'){p.remaining=left(p);p.status='paused';}else{p.end=now()+p.remaining;p.status='running';}save();renderPom();renderTasks();};$('pomReset').onclick=()=>{setPhase(state.pom.phase);save();renderPom();renderTasks();};$('pomSkip').onclick=()=>{if(!confirm('跳过当前阶段？本轮不会计入完成统计。'))return;advancePom(false,now());save();renderPom();renderTasks();};
+$('pSave').onclick=guarded(()=>{let p=state.pom,c={focus:readInt('pFocus',1,1440),short:readInt('pShort',1,1440),long:readInt('pLong',1,1440),cycle:readInt('pCycle',1,30),goal:readInt('pGoal',1,100),autoBreak:$('pAutoBreak').checked,autoFocus:$('pAutoFocus').checked};if(['running','paused'].includes(p.status)&&!confirm('保存参数将重置本轮计时，是否继续？'))return;p.config=c;setPhase(p.phase);save();renderPom();renderTasks();toast('番茄参数已保存');});
+function renderPom(){let p=state.pom;for(let b of $('pomTabs').querySelectorAll('button')){b.classList.toggle('active',b.dataset.phase===p.phase);b.setAttribute('aria-pressed',String(b.dataset.phase===p.phase));}$('pomName').value=p.name;$('pomToggle').textContent=p.status==='running'?'暂停':p.status==='paused'?'继续':'开始';for(let [id,k] of [['pFocus','focus'],['pShort','short'],['pLong','long'],['pCycle','cycle'],['pGoal','goal']])$(id).value=p.config[k];$('pAutoBreak').checked=p.config.autoBreak;$('pAutoFocus').checked=p.config.autoFocus;$('pomPips').replaceChildren();let done=p.done%p.config.cycle;if(p.phase==='long'&&p.done&&done===0)done=p.config.cycle;for(let j=0;j<p.config.cycle;j++)$('pomPips').append(h('i',undefined,j<done?'done':''));updatePom(now());}
+function updatePom(t){let p=state.pom,r=left(p,t),ratio=Math.max(0,Math.min(1,r/phaseDuration(p)));$('pomTime').textContent=mmss(r);$('pomRing').setAttribute('stroke-dashoffset',String(502.655*(1-ratio)));$('pomLabel').textContent=phaseNames[p.phase]+' · '+({running:'进行中',paused:'已暂停',idle:'待开始'})[p.status];let a=todayStats();$('pomStats').textContent=`今日完成 ${a.pom} / ${p.config.goal} 个 · 专注 ${a.minutes} 分钟`;}
+function intervalConfig(){let rows=[...$('intSteps').children];let a=rows.map((r,j)=>{let name=r.querySelector('.stepName').value.trim()||'阶段 '+(j+1),raw=r.querySelector('.stepSec').value;let seconds=Number(raw);if(raw===''||!int(seconds,1,86400))throw Error('阶段时长请输入 1–86400 秒整数');return {name,seconds};});return {steps:a,rounds:readInt('intRounds',1,100)};}
+function intervalRead(){let i=state.interval;if(i.status!=='idle'&&i.status!=='done')return false;let c=intervalConfig();i.steps=c.steps;i.rounds=c.rounds;i.index=0;i.round=1;i.remaining=i.steps[0].seconds*1000;i.end=0;return true;}
+function renderInterval(){let i=state.interval,locked=['running','paused'].includes(i.status);$('intSteps').replaceChildren();i.steps.forEach((x,j)=>{let r=row(),l=h('label',undefined,'grow'),n=h('input');n.className='stepName';n.maxLength=200;n.value=x.name;n.disabled=locked;l.append(document.createTextNode('阶段 '+(j+1)),n);let sl=h('label');sl.style.width='105px';let sec=h('input');sec.className='stepSec';sec.type='number';sec.min=1;sec.max=86400;sec.step=1;sec.value=x.seconds;sec.disabled=locked;sl.append(document.createTextNode('时长 / 秒'),sec);let del=btn('删除',guarded(()=>{if(!intervalRead())return;if(state.interval.steps.length<=1)throw Error('至少保留一个阶段');state.interval.steps.splice(j,1);state.interval.remaining=state.interval.steps[0].seconds*1000;save();renderInterval();}),'small danger');del.disabled=locked||i.steps.length<=1;r.append(l,sl,del);$('intSteps').append(r);});$('intRounds').value=i.rounds;$('intRounds').disabled=locked;$('intAdd').disabled=locked||i.steps.length>=30;$('intToggle').textContent=i.status==='running'?'暂停':i.status==='paused'?'继续':'开始';$('intSkip').disabled=!locked;updateInterval(now());}
+$('intAdd').onclick=guarded(()=>{if(!intervalRead())return;let i=state.interval;if(i.steps.length>=30)return;i.steps.push({name:'新阶段',seconds:300});save();renderInterval();});$('intSteps').addEventListener('change',guarded(()=>{if(intervalRead()){state.interval.status='idle';save();updateInterval(now());}}));$('intRounds').onchange=guarded(()=>{if(intervalRead()){state.interval.status='idle';save();updateInterval(now());}});
+$('intToggle').onclick=guarded(()=>{let i=state.interval;if(i.status==='running'){i.remaining=left(i);i.status='paused';}else{if(i.status!=='paused')intervalRead();i.end=now()+i.remaining;i.status='running';}save();renderInterval();renderTasks();});$('intReset').onclick=guarded(()=>{let i=state.interval;if(i.status==='idle'||i.status==='done')intervalRead();i.status='idle';i.index=0;i.round=1;i.remaining=i.steps[0].seconds*1000;i.end=0;save();renderInterval();renderTasks();});
+function advanceInterval(t,completed){let i=state.interval,was=i.status;if(i.index===i.steps.length-1){if(i.round===i.rounds){i.status='done';i.remaining=0;i.end=0;return true;}i.round++;i.index=0;}else i.index++;i.remaining=i.steps[i.index].seconds*1000;i.status=completed||was==='running'?'running':'paused';i.end=i.status==='running'?t+i.remaining:0;return false;}$('intSkip').onclick=()=>{if(!['running','paused'].includes(state.interval.status))return;advanceInterval(now(),false);save();renderInterval();renderTasks();};
+function updateInterval(t){let i=state.interval,r=left(i,t);$('intLabel').textContent=`第 ${i.round} / ${i.rounds} 轮 · ${i.steps[i.index].name} · ${({idle:'待开始',running:'运行中',paused:'已暂停',done:'已完成'})[i.status]}`;$('intTime').textContent=format(r);$('intProgress').style.width=Math.max(0,Math.min(100,r/(i.steps[i.index].seconds*1000)*100))+'%';}
+$('calcTabs').onclick=e=>{let m=e.target.dataset.mode;if(!m)return;calcMode=m;for(let b of $('calcTabs').querySelectorAll('button'))b.classList.toggle('active',b.dataset.mode===m);$('calcAddFields').hidden=m!=='add';$('calcEndField').hidden=m!=='diff';$('calcResult').textContent='等待计算';};$('calcNow').onclick=()=>{$('calcStart').value=dateInput();};$('calcRun').onclick=guarded(()=>{let a=+new Date($('calcStart').value);if(!Number.isFinite(a))throw Error('请选择起始时间');if(calcMode==='add'){let d=duration('ca')*Number($('calcOp').value),b=a+d;if(!Number.isFinite(new Date(b).getTime()))throw Error('结果超出日期范围');$('calcResult').textContent='目标时间：'+dateText(b)+'\n时间差：'+format(Math.abs(d));}else{let b=+new Date($('calcEnd').value);if(!Number.isFinite(b))throw Error('请选择结束时间');let d=b-a;$('calcResult').textContent='时间差：'+(d<0?'−':'')+format(Math.abs(d))+'\n总秒数：'+d/1000+' 秒';}});$('calcCopy').onclick=()=>copy($('calcResult').textContent);
+function renderTasks(){let el=$('taskRows');el.replaceChildren();let a=[];for(let x of state.counts)a.push(['倒计时',x.name,x.status,()=>x.status==='done'?'超时 '+format(now()-x.finished):format(left(x)),()=>{$('countdown').open=true;$('countdown').scrollIntoView({behavior:'smooth'});}]);for(let x of state.alarms)a.push(['闹钟',x.name,x.done?'done':x.enabled?'waiting':'disabled',()=>dateText(x.next),()=>{$('alarms').open=true;$('alarms').scrollIntoView({behavior:'smooth'});}]);if(state.sw.status!=='idle')a.push(['秒表',state.sw.name||'秒表',state.sw.status,()=>format(swElapsed(),true),()=>{$('stopwatch').open=true;$('stopwatch').scrollIntoView({behavior:'smooth'});}]);if(state.pom.status!=='idle')a.push(['番茄',state.pom.name||phaseNames[state.pom.phase],state.pom.status,()=>format(left(state.pom)),()=>{$('pomodoro').open=true;$('pomodoro').scrollIntoView({behavior:'smooth'});}]);if(state.interval.status!=='idle')a.push(['循环',state.interval.steps[state.interval.index].name,state.interval.status,()=>format(left(state.interval)),()=>{$('interval').open=true;$('interval').scrollIntoView({behavior:'smooth'});}]);for(let q of state.queue)a.push(['提醒',q.title,'due',()=>dateText(q.at),()=>renderQueue()]);for(let q of state.snoozes)a.push(['稍后提醒',q.title,'waiting',()=>dateText(q.at),()=>{if(confirm('取消这条稍后提醒？')){state.snoozes=state.snoozes.filter(x=>x.id!==q.id);save();renderTasks();}}]);taskUpdates=[];for(let x of a){let tr=h('tr');cell(tr,x[0]);cell(tr,x[1]);cell(tr).append(pill(x[2]));let td=cell(tr,x[3]());taskUpdates.push([td,x[3]]);cell(tr).append(btn(x[0]==='稍后提醒'?'取消':'查看',x[4]));el.append(tr);}if(!a.length){let tr=h('tr'),td=cell(tr,'暂无任务');td.colSpan=5;td.className='empty';el.append(tr);}updateMetrics();}let taskUpdates=[];
+function updateMetrics(){let n=state.counts.filter(x=>x.status==='running').length+state.alarms.filter(x=>x.enabled).length+['sw','pom','interval'].filter(k=>state[k].status==='running').length+state.snoozes.length;$('activeCount').textContent=n;let a=todayStats();$('focusCount').textContent=a.minutes;$('histFocus').textContent=a.minutes+' 分钟';$('histPom').textContent=a.pom;$('histTotal').textContent=a.count;}
+function filteredHistory(){let d=$('histDate').value,t=$('histType').value;return state.history.filter(x=>(!d||dateKey(x.at)===d)&&(!t||x.type===t));}function renderHistory(){let a=filteredHistory(),el=$('histRows');el.replaceChildren();for(let x of a){let tr=h('tr');cell(tr,dateText(x.at));cell(tr,x.type);cell(tr,x.name);cell(tr,(x.duration?format(x.duration,x.type==='秒表')+' · ':'')+x.detail);el.append(tr);}if(!a.length){let tr=h('tr'),td=cell(tr,'暂无符合条件的记录');td.colSpan=4;td.className='empty';el.append(tr);}historyFilterDirty=false;updateMetrics();}$('histDate').onchange=renderHistory;$('histType').onchange=renderHistory;$('histExport').onclick=()=>download('计时历史-'+dateKey()+'.csv',csv([['完成时间','类型','事项','时长（秒）','说明'],...filteredHistory().map(x=>[dateText(x.at),x.type,x.name,x.duration/1000,x.detail])]),'text/csv;charset=utf-8');$('histClear').onclick=()=>{if(confirm('确定清空全部历史记录（包含未筛选的记录）？')){state.history=[];save();renderHistory();updatePom(now());}};
+function noteInfo(){let s=$('noteText').value;$('noteInfo').textContent=Array.from(s).length+' 字 · '+s.split('\n').length+' 行 · '+(storageOK?'已保存':'未保存');}function noteChanged(){state.notes=$('noteText').value;save();noteInfo();}$('noteText').maxLength=1000000;$('noteText').oninput=noteChanged;$('noteStamp').onclick=()=>{let e=$('noteText'),s=e.selectionStart,end=e.selectionEnd;e.setRangeText('['+dateText(now())+'] ',s,end,'end');e.focus();noteChanged();};$('noteCopy').onclick=()=>copy($('noteText').value);$('noteExport').onclick=()=>download('时间备注-'+dateKey()+'.txt',$('noteText').value,'text/plain;charset=utf-8');$('noteClear').onclick=()=>{if(confirm('确定清空自由备注？')){$('noteText').value='';noteChanged();}};
+function applySettings(){let s=state.settings;document.documentElement.dataset.theme=s.theme;$('themeBtn').textContent=s.theme==='light'?'◐ 深色':'◑ 浅色';$('formatBtn').textContent=s.hour24?'24 小时制':'12 小时制';$('soundMode').value=s.sound;$('volume').value=s.volume;$('volumeLabel').textContent=s.volume+'%';$('showSeconds').value=s.seconds?'yes':'no';$('notifyStatus').textContent='系统通知：'+(!('Notification'in window)?'浏览器不支持':Notification.permission==='granted'?(s.notify?'已启用':'已授权，未启用'):Notification.permission==='denied'?'权限被拒绝':'尚未授权')+(s.audio?' · 已设置自定义音频':' · 使用内置提示音');lastClock='';updateClock(now());}
+$('themeBtn').onclick=()=>{state.settings.theme=state.settings.theme==='light'?'dark':'light';save();applySettings();};$('formatBtn').onclick=()=>{state.settings.hour24=!state.settings.hour24;save();applySettings();};$('fullscreenBtn').onclick=()=>{let full=$('hero').classList.toggle('full');$('fullscreenBtn').textContent=full?'退出全屏':'⛶ 全屏时钟';};$('settingsBtn').onclick=()=>{applySettings();$('settingsOverlay').hidden=false;$('settingsClose').focus();};$('settingsClose').onclick=()=>{$('settingsOverlay').hidden=true;$('settingsBtn').focus();};$('soundMode').onchange=()=>{state.settings.sound=$('soundMode').value;save();if(state.queue.length)startRing();};$('volume').oninput=()=>{state.settings.volume=Number($('volume').value);$('volumeLabel').textContent=state.settings.volume+'%';if(audioNode)audioNode.volume=state.settings.volume/100;save();};$('showSeconds').onchange=()=>{state.settings.seconds=$('showSeconds').value==='yes';save();applySettings();};$('soundDefault').onclick=()=>{state.settings.audio='';$('soundFile').value='';save();applySettings();toast('已恢复内置音效');};$('soundFile').onchange=()=>{let f=$('soundFile').files[0];if(!f)return;if(f.size>1024*1024||!f.type.startsWith('audio/')){toast('请选择不超过 1 MB 的音频文件');$('soundFile').value='';return;}let r=new FileReader();r.onload=()=>{if(!/^data:audio\/[a-z0-9.+-]+;base64,[a-z0-9+/=]+$/i.test(String(r.result)))return toast('不支持该音频格式');state.settings.audio=r.result;save();applySettings();toast('已设置自定义提示音');};r.onerror=()=>toast('音频读取失败');r.readAsDataURL(f);};$('notifyEnable').onclick=async()=>{if(!('Notification'in window))return toast('当前浏览器不支持系统通知');try{let p=await Notification.requestPermission();state.settings.notify=p==='granted';save();applySettings();toast(p==='granted'?'已启用系统通知':'系统通知不可用，仍可使用网页提醒');}catch{toast('本地文件可能不允许申请通知权限');}};
+$('backupExport').onclick=()=>{checkpointSW();save();download('时序备份-'+dateKey()+'.json',JSON.stringify(state,null,2),'application/json');};$('backupImport').onclick=()=>{$('backupFile').click();};$('backupFile').onchange=async()=>{let f=$('backupFile').files[0];$('backupFile').value='';if(!f)return;try{if(f.size>12*1024*1024)throw Error('备份文件过大');let s=JSON.parse(await f.text());if(!validState(s))throw Error('备份格式或数据无效');if(!confirm('导入将替换所有当前数据，是否继续？'))return;stopSound();mutedQueue=false;state=s;swMono=null;loadError='';$('settingsOverlay').hidden=true;hydrate();save();tick();if(state.queue.length)startRing();toast('备份已恢复');}catch(e){toast(e.message||'导入失败');}};
+function updateClock(t){let d=new Date(t),s=state.settings,hh=d.getHours(),text=(s.hour24?'':hh>=12?'PM ':'AM ')+pad(s.hour24?hh:hh%12||12)+':'+pad(d.getMinutes())+(s.seconds?':'+pad(d.getSeconds()):'');if(text!==lastClock){$('clock').textContent=text;lastClock=text;}$('dateLine').textContent=`${d.getFullYear()}年${d.getMonth()+1}月${d.getDate()}日 · 星期${'日一二三四五六'[d.getDay()]}`;let off=-d.getTimezoneOffset(),sign=off>=0?'+':'−',o=Math.abs(off);$('zone').textContent=`UTC${sign}${pad(Math.floor(o/60))}:${pad(o%60)} · ${Intl.DateTimeFormat().resolvedOptions().timeZone||'本地时区'}`;}
+function checkpointSW(){if(state.sw.status==='running'){state.sw.elapsed=swElapsed();state.sw.start=now();swMono=performance.now();}}
+function tick(){let t=now(),changed=false,cd=false,al=false,pom=false,inter=false;for(let x of state.counts){if(x.status==='running'&&t>=x.end){let at=x.end;x.status='done';x.finished=at;x.remaining=0;log('倒计时',x.name,x.total,'倒计时结束',at);enqueue(x.id,x.name,'倒计时结束',at);changed=cd=true;}}for(let a of state.alarms){if(!a.enabled)continue;if(t>=a.next){let at=a.next;log('闹钟',a.name,0,'到达设定时间',at);enqueue(a.id,a.name,'到达设定时间',at);if(a.repeat==='once'){a.enabled=false;a.done=true;}else{let n=nextAlarm(a,t);if(n){a.next=n;a.earlySent=false;}else a.enabled=false;}changed=al=true;}else if(a.early&&!a.earlySent&&t>=a.next-a.early*MIN){a.earlySent=true;enqueue(a.id,a.name,'提前提醒 · 目标 '+dateText(a.next),t);changed=al=true;}}let p=state.pom;if(p.status==='running'&&t>=p.end){let at=p.end,phase=p.phase;log(phase==='focus'?'番茄专注':'番茄休息',p.name||phaseNames[phase],phaseDuration(p),phaseNames[phase]+'完成',at);enqueue('pom',p.name||'番茄时钟',phaseNames[phase]+'完成',at);advancePom(true,t);changed=pom=true;}let i=state.interval;if(i.status==='running'&&t>=i.end){let at=i.end,step=i.steps[i.index],title=step.name;log('循环阶段',title,step.seconds*1000,`第 ${i.round} 轮完成`,at);let done=advanceInterval(t,true);enqueue('interval',title,done?'循环计时全部结束':'阶段结束，下一阶段已开始',at);changed=inter=true;}let due=state.snoozes.filter(x=>t>=x.at);if(due.length){state.snoozes=state.snoozes.filter(x=>t<x.at);for(let q of due)enqueue(q.source,q.title,'稍后提醒 · '+q.detail.slice(0,450),q.at);changed=true;}if(changed){save();if(cd)renderCounts();if(al)renderAlarms();if(pom)renderPom();if(inter)renderInterval();renderTasks();}if(state.sw.status==='running')$('swTime').textContent=format(swElapsed(),true);let sec=Math.floor(t/1000);if(sec!==lastSecond||changed){lastSecond=sec;updateClock(t);updateCounts(t);updateAlarms(t);updatePom(t);updateInterval(t);for(let [el,fn]of taskUpdates)el.textContent=fn();if(historyFilterDirty)renderHistory();else updateMetrics();}if(state.queue.length&&ringTimer===null&&!mutedQueue&&state.settings.sound==='continuous'&&ctx?.state==='running'&&ringStart===0)startRing();}
+function hydrate(){if(state.sw.status==='running'){state.sw.elapsed=swElapsed();state.sw.start=now();swMono=performance.now();}applySettings();resetAlarmForm();$('calcStart').value=dateInput();$('calcEnd').value=dateInput(now()+3600000);$('noteText').value=state.notes;noteInfo();renderCounts();renderSW();renderAlarms();renderPom();renderInterval();renderTasks();renderHistory();renderQueue();updateStatus();}
+load();hydrate();save();tick();if(state.queue.length)startRing();setInterval(tick,40);document.addEventListener('visibilitychange',()=>{if(document.hidden){checkpointSW();save();}else tick();});window.addEventListener('pageshow',tick);window.addEventListener('pagehide',()=>{checkpointSW();save();});document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('settingsOverlay').hidden)$('settingsClose').click();else if($('hero').classList.contains('full'))$('fullscreenBtn').click();return;}if(e.target.matches('input,textarea,select,[contenteditable]')||!e.altKey||e.repeat||!$('alarmOverlay').hidden)return;let k=e.key.toLowerCase(),id={s:'swToggle',p:'pomToggle',t:'fullscreenBtn'}[k];if(id){e.preventDefault();$(id).click();}});
+</script></body></html>
